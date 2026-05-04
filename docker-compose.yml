@@ -1,7 +1,6 @@
-version: '2'
 services:
     entry:
-        image: "node:latest"
+        image: "node:20-alpine"
         user: "node"
         working_dir: /usr/src/app
         environment:
@@ -12,11 +11,12 @@ services:
           - "3000"
         ports:
           - "3000:3000"
-        command: bash -c "npm install && npm start"
+        entrypoint: ""
+        command: sh -c "npm install && npm start"
 
 ### brute ###########################################
     brute:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./brute:/var/www/html/:ro
@@ -30,7 +30,7 @@ services:
 
 ### bulletin ########################################
     bulletin:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./bulletin_board:/var/www/html/
@@ -45,7 +45,7 @@ services:
 
 ### download ########################################
     download:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./download_center:/var/www/html/
@@ -59,7 +59,7 @@ services:
 
 ### sqli ############################################
     sqli:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./sqli:/var/www/html/:ro
@@ -88,7 +88,7 @@ services:
 
 ### ping ############################################
     ping-php:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./ping-php:/var/www/html/:ro
@@ -102,7 +102,7 @@ services:
 
 ### md5 ####################################################
     md5:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./md5:/var/www/html/:ro
@@ -116,7 +116,7 @@ services:
 
 ### login2 #################################################
     login2:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./login2:/var/www/html/:ro
@@ -130,7 +130,7 @@ services:
 
 ### login1 #################################################
     login1:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./login1:/var/www/html/:ro
@@ -159,7 +159,7 @@ services:
 
 ### http_header ############################################
     http_header:
-        image: richarvey/nginx-php-fpm:latest
+        image: richarvey/nginx-php-fpm:1.10.3
         #network_mode: "bridge"
         volumes:
             - ./http_header:/var/www/html/:ro
@@ -173,7 +173,7 @@ services:
 
 ### 6. Hidden Info and NAT Site _ backend ############################################
     backend:
-        image: "node:latest"
+        image: "node:20-alpine"
         working_dir: /usr/src/app
         depends_on:
             - entry
@@ -186,12 +186,13 @@ services:
             - "3001"
         #ports:
         #    - "3001:3001"
-        command: bash -c "npm install && npm start"
+        entrypoint: ""
+        command: sh -c "npm install && npm start"
 
 
 ### 10. Network _ backend ############################################
     backend_Network:
-        image: "node:latest"
+        image: "node:20-alpine"
         working_dir: /usr/src/app
         depends_on:
             - entry
@@ -202,7 +203,8 @@ services:
             - ./hidden-network-port:/usr/src/app
         ports:
             - "5438:5438"
-        command: bash -c "npm install && npm start"
+        entrypoint: ""
+        command: sh -c "npm install && npm start"
 
 
         
