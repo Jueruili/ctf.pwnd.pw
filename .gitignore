@@ -62,3 +62,8 @@ typings/
 
 # macOS  file
 .DS_Store
+
+# SQLite DB (runtime data)
+ctf-entry/db/ctf.db
+ctf-entry/db/ctf.db-*
+

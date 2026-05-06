@@ -1,24 +1,24 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  <a href="/?page=login_bypass_1.html">1. Login Bypass 1</a> &nbsp
-  <a href="/?page=login_bypass_2.html">2. Login Bypass 2</a> &nbsp
-  <a href="/?page=bbs_become_admin.html">3. Become Admin</a> &nbsp
-  <a href="/?page=sys_user.html">4. System Info</a> &nbsp
-  <a href="/?page=secret_string_1.html">5. Secret Message</a> &nbsp
-  <a href="/proxy/?page=hidden_nat.html">6. Hidden Info and NAT Site</a> &nbsp
-  <a href="/?page=ping.html">7. Not Just Ping</a> &nbsp
-  <a href="/?page=apk.html">8. APK</a> &nbsp
-  <a href="/?page=binary.html">9. Binary</a> &nbsp
-  <a href="/?page=network.html">10. Network</a> &nbsp
-  <a href="/?page=crawler-stopper.html">11. Crawler Stopper</a> &nbsp
-  <a href="/?page=sqli.html">12. sqli</a> &nbsp
-  <a href="/?page=md5.html">13. php is best language</a> &nbsp
-  <a href="/?page=header.html">14. http header</a> &nbsp
-  <a href="/?page=download.html">15. download center</a> &nbsp
-  <a href="/?page=brute.html">16. brute force attack</a> &nbsp
-
-  p #{page}
-  p !{content}
+  - var navActive = 'home'
+  .page
+    .container
+      h1.page-title 挑戰列表
+      p.page-sum 共 #{challenges.length} 題,每題 200 分。點擊卡片進入題目。
+      .grid
+        each c in challenges
+          a(href="/challenge/" + c.id)
+            .card(class=(c.solved ? 'solved' : ''))
+              .card-head
+                span.card-num= '#' + String(c.id).padStart(2, '0')
+                span.card-cat(class='cat-' + c.category)= c.category
+              h3.card-title= c.title
+              .card-foot
+                span.card-solved-count
+                  | 已解決
+                  |
+                  span.n= c.solveCount
+                  |
+                  | 人
+                span.card-enter ENTER →

@@ -190,6 +190,17 @@ services:
         command: sh -c "npm install && npm start"
 
 
+### bulletin admin bot ############################################
+    forum-bot:
+        image: "node:20-alpine"
+        working_dir: /usr/src/app
+        volumes:
+            - ./tool/forum-adm:/usr/src/app
+        depends_on:
+            - bulletin
+        command: sh -c "npm install && node forum-adm.js"
+        restart: always
+
 ### 10. Network _ backend ############################################
     backend_Network:
         image: "node:20-alpine"

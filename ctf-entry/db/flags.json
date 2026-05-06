@@ -1,0 +1,133 @@
+{
+  "challenges": [
+    {
+      "id": 1,
+      "title": "Login Bypass 1",
+      "category": "Web",
+      "page": "login_bypass_1.html",
+      "points": 200,
+      "flag": "LSA{you_can_never_guess_the_key}"
+    },
+    {
+      "id": 2,
+      "title": "Login Bypass 2",
+      "category": "Web",
+      "page": "login_bypass_2.html",
+      "points": 200,
+      "flag": "LSA{Wow_you_passed_the_admin_check}"
+    },
+    {
+      "id": 3,
+      "title": "Become Admin",
+      "category": "Web",
+      "page": "bbs_become_admin.html",
+      "points": 200,
+      "flag": "LSA{wOw_Is_iT_g0od_to_E@t}"
+    },
+    {
+      "id": 4,
+      "title": "System Info",
+      "category": "Forensics",
+      "page": "sys_user.html",
+      "points": 200,
+      "flag": "CTF{change_me_system_info}"
+    },
+    {
+      "id": 5,
+      "title": "Secret Message",
+      "category": "Web",
+      "page": "secret_string_1.html",
+      "points": 200,
+      "flag": "CTF{change_me_secret_message}"
+    },
+    {
+      "id": 6,
+      "title": "Hidden Info and NAT Site",
+      "category": "Network",
+      "page": "hidden_nat.html",
+      "useProxy": true,
+      "points": 200,
+      "flag": "CTF{change_me_hidden_nat}"
+    },
+    {
+      "id": 7,
+      "title": "Not Just Ping",
+      "category": "Web",
+      "page": "ping.html",
+      "points": 200,
+      "flag": "LSA{AWESOME_Ping_Pong_Boyz_And_Galz}"
+    },
+    {
+      "id": 8,
+      "title": "APK",
+      "category": "Reverse",
+      "page": "apk.html",
+      "points": 200,
+      "flag": "CTF{change_me_apk}"
+    },
+    {
+      "id": 9,
+      "title": "Binary",
+      "category": "Reverse",
+      "page": "binary.html",
+      "points": 200,
+      "flag": "CTF{change_me_binary}"
+    },
+    {
+      "id": 10,
+      "title": "Network",
+      "category": "Network",
+      "page": "network.html",
+      "points": 200,
+      "flag": "CTF{change_me_network}"
+    },
+    {
+      "id": 11,
+      "title": "Crawler Stopper",
+      "category": "Web",
+      "page": "crawler-stopper.html",
+      "points": 200,
+      "flag": "CTF{change_me_crawler_stopper}"
+    },
+    {
+      "id": 12,
+      "title": "SQL Injection",
+      "category": "Web",
+      "page": "sqli.html",
+      "points": 200,
+      "flag": "LSA {sqli is great?!}"
+    },
+    {
+      "id": 13,
+      "title": "PHP is Best Language",
+      "category": "Web",
+      "page": "md5.html",
+      "points": 200,
+      "flag": "CTF{change_me_md5}"
+    },
+    {
+      "id": 14,
+      "title": "HTTP Header",
+      "category": "Web",
+      "page": "header.html",
+      "points": 200,
+      "flag": "LSA{ nEvEr tRuSt hTtp HeaDer }"
+    },
+    {
+      "id": 15,
+      "title": "Download Center",
+      "category": "Web",
+      "page": "download.html",
+      "points": 200,
+      "flag": "CTF{change_me_download_center}"
+    },
+    {
+      "id": 16,
+      "title": "Brute Force Attack",
+      "category": "Web",
+      "page": "brute.html",
+      "points": 200,
+      "flag": "LSA{u a3e so bruty}"
+    }
+  ]
+}

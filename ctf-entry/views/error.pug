@@ -1,6 +1,8 @@
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  .page
+    .container
+      h1.page-title= message
+      p.page-sub Status: #{error.status || 500}
+      a.back-link(href="/") ← 回首頁

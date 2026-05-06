@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  - var navActive = 'scoreboard'
+  .page
+    .container
+      h1.page-title 排行榜
+      p.page-sub 共 #{rows.length} 位玩家
+      if rows.length === 0
+        p.no-solvers 還沒有玩家加入。
+      else
+        table.score-table
+          thead
+            tr
+              th 排名
+              th 玩家
+              th 解題數
+              th 分數
+          tbody
+            each r, i in rows
+              tr(class=(player && r.nickname === player.nickname ? 'me' : ''))
+                td(class='rank-' + (i + 1))= '#' + (i + 1)
+                td= r.nickname
+                td #{r.solved} / 16
+                td.pts #{r.score}

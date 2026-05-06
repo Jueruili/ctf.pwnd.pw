@@ -1,7 +1,22 @@
 doctype html
-html
+html(lang="zh-Hant")
   head
+    meta(charset="utf-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1")
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
+    if player
+      nav.navbar
+        .container.navbar-inner
+          a.brand(href="/") CTF.PWND.PW
+          .nav-links
+            a(href="/", class=(navActive==='home' ? 'active' : '')) 題目
+            a(href="/scoreboard", class=(navActive==='scoreboard' ? 'active' : '')) 排行榜
+          .nav-user
+            span 玩家:
+              |
+              span.nick= player.nickname
+            span.score #{score} pts
+            a.logout(href="/logout") 登出
     block content

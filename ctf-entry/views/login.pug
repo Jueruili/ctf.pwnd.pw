@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  .login-wrap
+    .login-box
+      h1 CTF.PWND.PW
+      p 輸入暱稱開始挑戰。同一個暱稱會繼承過去的解題進度。
+      if error
+        .error-msg= error
+      form(method="POST" action="/login")
+        label(for="nickname") Nickname
+        input#nickname(type="text" name="nickname" placeholder="例如 alice" autocomplete="off" autofocus required)
+        div(style="margin-top: 16px;")
+          input(type="submit" value="開始 →" style="width: 100%;")

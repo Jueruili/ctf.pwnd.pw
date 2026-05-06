@@ -1,15 +1,7 @@
 {
   "name": "forum-adm",
   "version": "1.0.0",
-  "description": "forum-adm",
+  "description": "forum-adm bot",
   "main": "forum-adm.js",
-  "dependencies": {
-    "phantom": "^6.3.0"
-  },
-  "devDependencies": {},
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "ISC"
+  "dependencies": {}
 }

@@ -1,4 +1,13 @@
 <?php
+// 每 5 分鐘清除留言
+$last_clear_file = "memo/last_clear.txt";
+$now = time();
+$last = file_exists($last_clear_file) ? (int)file_get_contents($last_clear_file) : 0;
+if ($now - $last > 300) {
+    file_put_contents("memo/memo.txt", "");
+    file_put_contents($last_clear_file, $now);
+}
+
 $cookie_v = 'user';
 $cookie_admin = 'mmmnmmmnmmmnmmmn';
 
